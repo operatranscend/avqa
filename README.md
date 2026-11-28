@@ -100,3 +100,9 @@ checker does.
 `ffmpeg` and `ffprobe` on PATH. No Python dependencies.
 
 MIT.
+
+## MCP wrapper
+
+
+
+`examples/mcp_server.py` exposes the gate as a single MCP tool, `check_video`. It is dependency-free (JSON-RPC over stdio), so an agent host can call it before a publish step and get `ok=false` instead of a video with a hole in the narration.
