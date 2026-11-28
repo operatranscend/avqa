@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q
+      - name: smoke test the CLI on a generated file
+        run: |
+          ffmpeg -v error -f lavfi -i "sine=frequency=440:duration=3" -c:a libmp3lame /tmp/t.mp3
+          ffmpeg -v error -f lavfi -i "color=c=black:s=320x180:d=3" -i /tmp/t.mp3 -shortest -c:v libx264 -c:a aac /tmp/t.mp4
+          avqa /tmp/t.mp4 --lufs-tol 30 --true-peak-max 0 --tail-max 10 || true

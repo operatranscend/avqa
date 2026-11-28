@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avqa"
+version = "0.1.0"
+description = "Audio/video quality gate for automated video pipelines: catches silent dropouts, loudness drift, and dead black frames before you publish."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Opera"}]
+keywords = ["ffmpeg", "video", "audio", "loudness", "silencedetect", "ci", "tts"]
+dependencies = []
+
+[project.scripts]
+avqa = "avqa.cli:main"
+
+[tool.setuptools]
+packages = ["avqa"]
