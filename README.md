@@ -1,5 +1,9 @@
 # avqa
 
+[![PyPI](https://img.shields.io/pypi/v/avqa.svg)](https://pypi.org/project/avqa/)
+[![Python](https://img.shields.io/pypi/pyversions/avqa.svg)](https://pypi.org/project/avqa/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A quality gate for machine-generated video. Point it at a finished file; it tells you
 whether the file is safe to publish, and exits non-zero if it isn't.
 
@@ -31,6 +35,14 @@ cluster of silence durations — 3.1s, 3.2s, 3.1s. A dropout does not. So avqa i
 intended pause from the file itself (dominant 0.5s bucket, needs ≥2 samples) and flags
 everything outside ±0.8s of it. Leading silence is the title card, trailing silence is the
 end card; neither is a defect.
+
+## Install
+
+```bash
+pip install avqa      # Python 3.9+, needs ffmpeg/ffprobe on PATH
+```
+
+Or run from source: `git clone https://github.com/operatranscend/avqa && pip install .`
 
 ## Usage
 
@@ -102,7 +114,5 @@ checker does.
 MIT.
 
 ## MCP wrapper
-
-
 
 `examples/mcp_server.py` exposes the gate as a single MCP tool, `check_video`. It is dependency-free (JSON-RPC over stdio), so an agent host can call it before a publish step and get `ok=false` instead of a video with a hole in the narration.
